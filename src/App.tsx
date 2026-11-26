@@ -254,6 +254,36 @@ export default function App() {
     return () => clearInterval(interval);
   }, []);
 
+  // Dynamic SEO Title, Canonical URL & OpenGraph URL
+  useEffect(() => {
+    const tabTitles: Record<string, string> = {
+      landing: 'WavesExtract – Waves Blockchain Wallet Address Extractor',
+      main: 'Scanner | WavesExtract',
+      profile: 'Strategic Profile | WavesExtract',
+      deposits: 'Wallet & Deposits | WavesExtract',
+      assets: 'Brand & Media Kit | WavesExtract',
+      admin: 'Admin Console | WavesExtract',
+    };
+    document.title = tabTitles[activeTab] || 'WavesExtract – Waves Blockchain Wallet Address Extractor';
+
+    const currentUrl = window.location.origin + window.location.pathname;
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = currentUrl;
+
+    let ogUrl = document.querySelector('meta[property="og:url"]') as HTMLMetaElement | null;
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.content = currentUrl;
+  }, [activeTab]);
+
   // Auth Listener
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (u) => {
@@ -948,24 +978,24 @@ export default function App() {
   if (loading) return <div className="min-h-screen bg-black flex items-center justify-center"><Loader2 className="w-8 h-8 text-cyan-500 animate-spin" /></div>;
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-100 font-mono p-4 md:p-8 flex flex-col items-center selection:bg-cyan-500/30">
+    <div className="min-h-screen bg-[#09090b] text-slate-100 font-mono p-4 md:p-8 flex flex-col items-center selection:bg-sky-500/30">
       <div className="max-w-4xl w-full space-y-8">
         
         {/* Navigation Bar */}
         <div ref={menuRef} className="relative z-50">
-          <div className="flex items-center justify-between bg-neutral-900/70 p-2.5 rounded-2xl border border-neutral-800/80 backdrop-blur-xl sticky top-4 shadow-2xl">
+          <div className="flex items-center justify-between bg-neutral-900/75 p-2.5 rounded-2xl border border-neutral-800/80 backdrop-blur-xl sticky top-4 shadow-2xl">
             {/* Branding & Custom Brand Emblem */}
             <div 
-              className="flex items-center space-x-2.5 px-2 cursor-pointer group" 
+              className="flex items-center space-x-3 px-2 cursor-pointer group" 
               onClick={() => { setActiveTab('landing'); setIsMenuOpen(false); }}
             >
-              <BrandLogo className="w-8 h-8 group-hover:scale-105 transition-transform" />
+              <BrandLogo className="w-9 h-9 group-hover:scale-105 transition-transform duration-200" />
               <div className="flex flex-col">
-                <span className="font-bold text-sm tracking-tight leading-none">
-                  WAVES<span className="text-cyan-400">EXTRACT</span>
+                <span className="font-black text-base tracking-tight leading-none text-white whitespace-nowrap">
+                  Waves<span className="text-sky-400">Extract</span>
                 </span>
-                <span className="text-[9px] text-neutral-400 font-bold uppercase tracking-widest mt-0.5">
-                  {activeTab === 'landing' ? 'Home' : activeTab === 'main' ? 'Scanner' : activeTab === 'profile' ? 'Profile' : activeTab === 'deposits' ? 'Wallet' : activeTab === 'assets' ? 'Media' : 'Admin'}
+                <span className="text-[11px] text-neutral-400 font-medium mt-0.5 whitespace-nowrap">
+                  {activeTab === 'landing' ? 'Overview' : activeTab === 'main' ? 'Scanner' : activeTab === 'profile' ? 'Profile' : activeTab === 'deposits' ? 'Wallet' : activeTab === 'assets' ? 'Media' : 'Admin'}
                 </span>
               </div>
             </div>
@@ -973,18 +1003,18 @@ export default function App() {
             {/* Top Navigation Menu Trigger Button */}
             <button 
               onClick={() => setIsMenuOpen(prev => !prev)}
-              className={`flex items-center space-x-2 px-3 py-2 rounded-xl text-xs font-black transition-all border ${
+              className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border whitespace-nowrap shrink-0 ${
                 isMenuOpen 
-                  ? 'bg-cyan-500 text-black border-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.35)]' 
+                  ? 'bg-sky-500 text-slate-950 border-sky-400 shadow-[0_0_20px_rgba(56,189,248,0.25)]' 
                   : 'bg-neutral-800/90 text-white border-neutral-700/80 hover:bg-neutral-700 hover:border-neutral-600'
               }`}
               title="Open Navigation Menu"
               aria-label="Navigation Menu"
               aria-expanded={isMenuOpen}
             >
-              {isMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4 text-cyan-400" />}
-              <span className="tracking-wider uppercase text-[11px]">Menu</span>
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isMenuOpen ? 'rotate-180 text-black' : 'text-neutral-400'}`} />
+              {isMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4 text-sky-400" />}
+              <span className="tracking-wide text-xs">Menu</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isMenuOpen ? 'rotate-180 text-slate-950' : 'text-neutral-400'}`} />
             </button>
           </div>
 
@@ -999,11 +1029,10 @@ export default function App() {
                 className="absolute top-full left-0 right-0 mt-2 bg-neutral-900/95 border border-neutral-800/90 rounded-3xl p-4 shadow-[0_20px_60px_rgba(0,0,0,0.8)] backdrop-blur-2xl z-50 overflow-hidden"
               >
                 <div className="flex items-center justify-between pb-3 mb-3 border-b border-neutral-800/80 px-2">
-                  <div className="flex items-center space-x-2">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-neutral-400">Navigation Hub</span>
-                    <span className="text-[9px] bg-cyan-500/10 text-cyan-400 font-bold px-2 py-0.5 rounded-full border border-cyan-500/20">
-                      Waves v2.4
-                    </span>
+                  <div className="flex items-center space-x-2 text-xs text-neutral-400 font-medium">
+                    <span className="text-white font-semibold">Navigation</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Waves Network</span>
                   </div>
                   <button 
                     onClick={() => setIsMenuOpen(false)}
@@ -1262,25 +1291,25 @@ export default function App() {
                 hidden: { opacity: 0, y: 20 },
                 visible: { opacity: 1, y: 0 }
               }}
-              className="text-center space-y-8"
+              className="text-center space-y-6"
             >
-              <div className="inline-block px-3 py-1 bg-cyan-500/10 border border-cyan-500/20 rounded-full">
-                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-cyan-500">Waves Protocol v2.4 Analytical Suite</span>
-              </div>
-              <h1 className="text-5xl md:text-8xl font-black text-white leading-tight tracking-tighter">
-                Ecosystem Growth <br/> 
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400 animate-pulse">Data Controlled.</span>
+              <p className="text-xs font-medium text-sky-400 tracking-wide">
+                Waves Blockchain · Active Address Intelligence
+              </p>
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-white leading-[1.08] tracking-tight text-balance max-w-3xl mx-auto">
+                Ecosystem Growth,{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-sky-400 to-cyan-300">Data Controlled.</span>
               </h1>
-              <p className="text-neutral-400 max-w-2xl mx-auto text-sm md:text-lg leading-relaxed font-medium">
-                The most advanced active wallet extraction protocol for the Waves network. identify real contributors, optimize community health, and launch hyper-targeted campaigns.
+              <p className="text-neutral-400 max-w-2xl mx-auto text-sm md:text-base leading-relaxed font-normal">
+                Extract up to 100,000 active wallet addresses directly from the Waves ledger. Identify verified contributors, measure community health, and export campaign-ready CSV lists.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-                <button onClick={user ? () => setActiveTab('main') : login} className="w-full sm:w-auto bg-white text-black px-10 py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-cyan-400 transition-all flex items-center justify-center space-x-3 shadow-[0_0_50px_rgba(255,255,255,0.05)] hover:shadow-cyan-500/20 group active:scale-95">
-                  <span>{user ? 'Enter Dashboard' : 'Get Started Free'}</span>
-                  <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-2" />
+                <button onClick={user ? () => setActiveTab('main') : login} className="w-full sm:w-auto bg-white text-slate-950 px-8 py-4 rounded-xl font-bold text-sm hover:bg-sky-400 transition-all flex items-center justify-center space-x-2.5 shadow-lg group active:scale-95 whitespace-nowrap">
+                  <span>{user ? 'Open Scanner' : 'Get Started Free'}</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </button>
-                <a href="#calculator" className="w-full sm:w-auto px-10 py-5 rounded-2xl border border-neutral-800 font-black uppercase tracking-widest hover:bg-neutral-900 transition-all text-xs">
-                  ROI CALCULATOR
+                <a href="#calculator" className="w-full sm:w-auto px-8 py-4 rounded-xl border border-neutral-800 font-semibold hover:bg-neutral-900 transition-all text-sm text-neutral-200 whitespace-nowrap">
+                  ROI Calculator
                 </a>
               </div>
             </motion.section>
@@ -1292,25 +1321,25 @@ export default function App() {
                 hidden: { opacity: 0, scale: 0.95 },
                 visible: { opacity: 1, scale: 1 }
               }}
-              className="bg-neutral-900 border border-neutral-800 rounded-[3rem] p-8 md:p-16 relative overflow-hidden shadow-2xl"
+              className="bg-neutral-900 border border-neutral-800 rounded-[2rem] p-8 md:p-12 relative overflow-hidden shadow-2xl"
             >
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(6,182,212,0.1),transparent)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(56,189,248,0.08),transparent)]" />
               <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div className="space-y-6">
-                  <div className="space-y-2">
-                    <h2 className="text-4xl font-black uppercase tracking-tighter text-white">Liquidity Potential</h2>
-                    <p className="text-neutral-500 uppercase font-black tracking-widest text-[10px]">Financial Impact Projection v1.0</p>
+                  <div className="space-y-1.5">
+                    <h2 className="text-3xl font-black tracking-tight text-white">Liquidity Potential</h2>
+                    <p className="text-neutral-400 text-xs font-medium">Retail Engagement Value Projection</p>
                   </div>
-                  <p className="text-sm text-neutral-400 leading-relaxed font-medium">
-                    Our data indicates that a single active contributor identified by the WAVESEXTRACT engine contributes an average of <span className="text-white font-bold">$25.00 USD</span> in initial liquidity or trading volume to new ecosystem projects.
+                  <p className="text-sm text-neutral-400 leading-relaxed">
+                    On-chain analysis shows that a single active contributor identified by <span className="text-white font-semibold">WavesExtract</span> generates an average of <span className="text-white font-semibold font-mono tabular-nums">$25.00 USD</span> in initial liquidity or trading volume for new ecosystem launches.
                   </p>
-                  <div className="bg-cyan-500/5 border border-cyan-500/10 p-4 rounded-2xl space-y-2">
-                    <h4 className="text-[10px] font-black uppercase text-cyan-500 tracking-widest flex items-center space-x-2">
-                      <AlertCircle className="w-3 h-3" />
+                  <div className="bg-sky-500/5 border border-sky-500/15 p-4 rounded-2xl space-y-1.5">
+                    <h4 className="text-xs font-semibold text-sky-400 flex items-center space-x-2">
+                      <AlertCircle className="w-3.5 h-3.5" />
                       <span>Benchmark Methodology</span>
                     </h4>
-                    <p className="text-[9px] text-neutral-500 leading-tight uppercase font-bold">
-                      Calculated as the <span className="text-neutral-400">Retail Engagement Value (REV)</span> baseline—derived from historical on-chain analysis of verified unique retail participants in Waves-based community launches over the last 18 months.
+                    <p className="text-xs text-neutral-400 leading-relaxed">
+                      Derived from the <span className="text-neutral-200 font-medium">Retail Engagement Value (REV)</span> baseline across verified unique participants in Waves community launches over the last 18 months.
                     </p>
                   </div>
                   <div className="space-y-4">
@@ -1407,8 +1436,8 @@ export default function App() {
               <div className="max-w-xl space-y-6 relative z-10">
                 <h2 className="text-3xl font-black uppercase tracking-tighter text-white">Why precision matters?</h2>
                 <div className="space-y-4 text-sm text-neutral-400 leading-relaxed">
-                  <p>In a saturated market, every transaction counts. Traditional airdrops lose up to <span className="text-white font-bold">85% of their impact</span> due to inactive wallets and sybil bots.</p>
-                  <p>Our Waves extraction engine bypasses "zombie nodes" by analyzing real-time block sequencing. When you use <span className="text-cyan-500 font-bold">WAVESEXTRACT</span>, you aren't just getting list of addresses; you're getting a snapshot of momentum.</p>
+                  <p>In a saturated market, every transaction counts. Traditional airdrops lose up to <span className="text-white font-semibold">85% of their impact</span> due to inactive wallets and sybil bots.</p>
+                  <p>Our Waves extraction engine bypasses inactive accounts by analyzing real-time block sequencing. When you use <span className="text-sky-400 font-semibold">WavesExtract</span>, you get an actionable snapshot of genuine network momentum.</p>
                 </div>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {['Real-time Node Interaction', 'Institutional Security', 'Community Data Pool', 'Zero-Latency Extraction'].map(item => (
@@ -1614,7 +1643,7 @@ export default function App() {
             {/* Dashboard Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <StatCard label="Found" value={stats.addressesFound.toLocaleString()} sub={`/ ${TARGET_ADDRESS_COUNT.toLocaleString()}`} icon={<Database />} progress={progress} />
-              <StatCard label="Network Height" value={stats.currentHeight.toLocaleString()} sub={`v2.4`} icon={<Activity />} pulse />
+              <StatCard label="Network Height" value={stats.currentHeight.toLocaleString()} sub="Waves Mainnet" icon={<Activity />} pulse={stats.isExtracting} />
               <StatCard label="Account Balance" value={`$${profile?.balance?.toFixed(2) || '0.00'}`} sub={`Fee: $${PRICE_PER_ADDRESS} / addr`} icon={<Wallet />} action={() => setIsDepositModalOpen(true)} />
             </div>
 
@@ -2227,7 +2256,7 @@ export default function App() {
 
                     if (addrs.length === 0) {
                       return (
-                        <div className="py-12 text-center text-neutral-500 font-sans text-xs">
+                        <div className="py-12 text-center text-neutral-500 text-xs">
                           This older contribution batch recorded {selectedAdminFile.addressCount.toLocaleString()} count in stats. Newly contributed batches preserve full row-by-row address indexes.
                         </div>
                       );
@@ -2235,7 +2264,7 @@ export default function App() {
 
                     if (filtered.length === 0) {
                       return (
-                        <div className="py-12 text-center text-neutral-500 font-sans text-xs">
+                        <div className="py-12 text-center text-neutral-500 text-xs">
                           No addresses match "{adminSearchQuery}"
                         </div>
                       );
@@ -2243,7 +2272,7 @@ export default function App() {
 
                     return (
                       <div className="space-y-1">
-                        <div className="flex items-center justify-between text-[10px] text-neutral-500 pb-2 px-2 uppercase font-black tracking-widest font-sans">
+                        <div className="flex items-center justify-between text-[10px] text-neutral-500 pb-2 px-2 uppercase font-black tracking-widest">
                           <span>Showing {((currentPage - 1) * pageSize) + 1} - {Math.min(currentPage * pageSize, filtered.length)} of {filtered.length} Wallets</span>
                           <div className="flex items-center space-x-1">
                             <button
@@ -2287,6 +2316,27 @@ export default function App() {
             </>
           )}
         </AnimatePresence>
+
+        {/* Minimal Branded Footer */}
+        <footer className="pt-8 pb-4 border-t border-neutral-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+          <div className="flex items-center space-x-2.5">
+            <BrandLogo className="w-6 h-6" />
+            <span className="font-bold text-neutral-300">
+              Waves<span className="text-sky-400">Extract</span>
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>Waves Blockchain Address Intelligence</span>
+          </div>
+          <div className="flex items-center space-x-4">
+            <button onClick={() => { setActiveTab('landing'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-white transition-colors">
+              Overview
+            </button>
+            <button onClick={() => (user ? setActiveTab('main') : login())} className="hover:text-white transition-colors">
+              {user ? 'Scanner' : 'Sign In'}
+            </button>
+            <span>© {new Date().getFullYear()} WavesExtract</span>
+          </div>
+        </footer>
 
       </div>
       
@@ -2333,29 +2383,27 @@ function BannerItem({ width, height, label }: { width: number, height: number, l
           />
 
           <div className="relative z-10 flex flex-col items-center justify-center h-full w-full">
-            <div className={`${isWide ? 'flex items-center justify-center gap-4' : 'space-y-1'}`}>
-              <div className="space-y-1">
-                <motion.h4 
-                  animate={{ opacity: [1, 0.8, 1] }}
-                  transition={{ duration: 1, repeat: Infinity }}
-                  className="text-white font-black uppercase tracking-tighter leading-tight" 
-                  style={{ fontSize: isWide ? Math.max(10, width / 20) : Math.max(12, width / 12) }}
+            <div className={`${isWide ? 'flex items-center justify-center gap-4' : 'space-y-1.5'}`}>
+              <div className="flex flex-col items-center space-y-1">
+                <BrandLogo className={isWide ? 'w-6 h-6' : 'w-8 h-8'} />
+                <h4 
+                  className="text-white font-black tracking-tight leading-tight" 
+                  style={{ fontSize: isWide ? Math.max(11, width / 22) : Math.max(13, width / 14) }}
                 >
-                  WAVES SCANNER
-                </motion.h4>
-                <div className="h-[2px] w-8 bg-cyan-500 mx-auto" />
+                  Waves<span className="text-sky-400">Extract</span>
+                </h4>
               </div>
               
               <div className={`${isWide ? 'text-left' : 'space-y-1 mt-1'}`}>
-                <p className="text-cyan-400 font-bold uppercase tracking-widest" style={{ fontSize: isWide ? Math.max(6, width / 45) : Math.max(7, width / 28) }}>
-                  Extract Active Wallets<br/>For Crypto Promo
+                <p className="text-sky-300 font-semibold tracking-wide" style={{ fontSize: isWide ? Math.max(7, width / 42) : Math.max(8, width / 26) }}>
+                  Extract Active Wallets<br/>For Verified Crypto Promos
                 </p>
                 <motion.div 
                   whileHover={{ scale: 1.05 }}
-                  className="bg-cyan-500 text-black font-black uppercase px-2 py-0.5 rounded inline-block mt-1"
-                  style={{ fontSize: isWide ? Math.max(5, width / 55) : Math.max(6, width / 35) }}
+                  className="bg-sky-400 text-slate-950 font-bold px-2.5 py-0.5 rounded inline-block mt-1"
+                  style={{ fontSize: isWide ? Math.max(6, width / 50) : Math.max(7, width / 32) }}
                 >
-                  Start Airdrop Campaign
+                  Launch Campaign
                 </motion.div>
               </div>
             </div>
@@ -2421,59 +2469,53 @@ function StatCard({ label, value, sub, icon, progress, pulse, action }: { label:
 }
 
 function BrandLogo({ className = 'w-8 h-8' }: { className?: string }) {
+  const uid = React.useId().replace(/:/g, '');
+  const diamondStrokeId = `wavesDiamondStroke-${uid}`;
+  const prismFillId = `wavesPrismFill-${uid}`;
+
   return (
-    <div className={`relative flex items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 via-cyan-500 to-emerald-400 p-[1.5px] shadow-[0_0_20px_rgba(6,182,212,0.45)] ${className}`}>
-      <div className="w-full h-full bg-neutral-950 rounded-[10px] flex items-center justify-center overflow-hidden relative">
-        {/* Ambient subtle glow background */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(6,182,212,0.25),transparent_70%)]" />
-        
-        {/* Custom Precision Vector Emblem: Intersecting cryptographic wave facets */}
-        <svg 
-          viewBox="0 0 36 36" 
-          fill="none" 
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-[82%] h-[82%] relative z-10"
-        >
-          <defs>
-            <linearGradient id="brandGradPrimary" x1="4" y1="6" x2="32" y2="30" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#22d3ee" />
-              <stop offset="0.5" stopColor="#06b6d4" />
-              <stop offset="1" stopColor="#10b981" />
-            </linearGradient>
-            <linearGradient id="brandGradSecondary" x1="18" y1="4" x2="18" y2="32" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#ffffff" stopOpacity="0.9" />
-              <stop offset="1" stopColor="#06b6d4" stopOpacity="0.4" />
-            </linearGradient>
-          </defs>
+    <div className={`relative flex items-center justify-center rounded-xl bg-[#0B1120] border border-slate-700/80 shadow-md overflow-hidden shrink-0 ${className}`}>
+      <svg 
+        viewBox="0 0 64 64" 
+        fill="none" 
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-full h-full"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id={diamondStrokeId} x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#38BDF8" />
+            <stop offset="100%" stopColor="#0284C7" />
+          </linearGradient>
+          <linearGradient id={prismFillId} x1="18" y1="20" x2="46" y2="44" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#F8FAFC" />
+            <stop offset="55%" stopColor="#BAE6FD" />
+            <stop offset="100%" stopColor="#38BDF8" />
+          </linearGradient>
+        </defs>
 
-          {/* Outer faceted geometric circuit diamond */}
-          <path 
-            d="M18 4L31 18L18 32L5 18L18 4Z" 
-            stroke="url(#brandGradPrimary)" 
-            strokeWidth="1.8" 
-            strokeLinejoin="round"
-            className="opacity-70"
-          />
+        {/* Outer Waves architectural diamond */}
+        <path 
+          d="M32 9L55 32L32 55L9 32L32 9Z" 
+          stroke={`url(#${diamondStrokeId})`} 
+          strokeWidth="2.8" 
+          strokeLinejoin="round"
+          strokeOpacity="0.9"
+        />
 
-          {/* Dynamic cryptographic Waves soundwave/extraction frequency bars */}
-          <path 
-            d="M11 20L14 13L18 23L22 13L25 20" 
-            stroke="url(#brandGradSecondary)" 
-            strokeWidth="2.4" 
-            strokeLinecap="round" 
-            strokeLinejoin="round" 
-          />
+        {/* Inner precision extraction wave prism */}
+        <path 
+          d="M20 26L26 39L32 23L38 39L44 26" 
+          stroke={`url(#${prismFillId})`} 
+          strokeWidth="3.8" 
+          strokeLinecap="round" 
+          strokeLinejoin="round" 
+        />
 
-          {/* Core quantum node pulse */}
-          <circle cx="18" cy="18" r="2.2" fill="#22d3ee" className="animate-pulse" />
-
-          {/* Corner anchor nodes */}
-          <circle cx="18" cy="4" r="1.5" fill="#22d3ee" />
-          <circle cx="31" cy="18" r="1.5" fill="#10b981" />
-          <circle cx="18" cy="32" r="1.5" fill="#10b981" />
-          <circle cx="5" cy="18" r="1.5" fill="#22d3ee" />
-        </svg>
-      </div>
+        {/* Top & bottom precision diamond facets */}
+        <path d="M32 13L35.5 16.5L32 20L28.5 16.5L32 13Z" fill="#38BDF8" />
+        <path d="M32 44L35 47L32 50L29 47L32 44Z" fill="#0EA5E9" fillOpacity="0.85" />
+      </svg>
     </div>
   );
 }

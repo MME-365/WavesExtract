@@ -1,13 +1,71 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Google AI Studio App</title>
+    <meta name="theme-color" content="#090d16" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Primary SEO -->
+    <title>WavesExtract – Waves Blockchain Wallet Address Extractor</title>
+    <meta
+      name="description"
+      content="Extract up to 100,000 active wallet addresses from the Waves blockchain, analyze on-chain participation, and export clean CSV lists with WavesExtract."
+    />
+    <meta
+      name="keywords"
+      content="Waves blockchain, Waves wallet extractor, Waves address extractor, crypto airdrop targeting, Waves on-chain analytics, WX Network, CSV wallet export"
+    />
+    <meta name="author" content="WavesExtract" />
+
+    <!-- Favicon & App Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- OpenGraph Social Card -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WavesExtract" />
+    <meta property="og:title" content="WavesExtract – Waves Blockchain Wallet Address Extractor" />
+    <meta
+      property="og:description"
+      content="Extract up to 100,000 active wallet addresses from the Waves blockchain, analyze on-chain participation, and export clean CSV lists with WavesExtract."
+    />
+    <meta property="og:image" content="/og-image.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="WavesExtract – Waves Blockchain Active Wallet Intelligence" />
+
+    <!-- Twitter / X Social Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="WavesExtract – Waves Blockchain Wallet Address Extractor" />
+    <meta
+      name="twitter:description"
+      content="Extract up to 100,000 active wallet addresses from the Waves blockchain, analyze on-chain participation, and export clean CSV lists with WavesExtract."
+    />
+    <meta name="twitter:image" content="/og-image.svg" />
+    <meta name="twitter:image:alt" content="WavesExtract – Waves Blockchain Active Wallet Intelligence" />
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "WavesExtract",
+        "alternateName": "Waves Address Extractor",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "description": "Extract up to 100,000 active wallet addresses from the Waves blockchain, analyze on-chain participation, and export clean CSV lists.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
   </head>
-  <body>
+  <body class="bg-[#09090b] text-slate-100 antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

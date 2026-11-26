@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#090D16" />
+    </linearGradient>
+    <linearGradient id="diamondStroke" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <linearGradient id="prismFill" x1="18" y1="20" x2="46" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="55%" stop-color="#BAE6FD" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded obsidian frame -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bgGrad)" stroke="#1E293B" stroke-width="2" />
+
+  <!-- Outer Waves architectural diamond -->
+  <path d="M32 9L55 32L32 55L9 32L32 9Z" stroke="url(#diamondStroke)" stroke-width="2.75" stroke-linejoin="round" stroke-opacity="0.85" />
+
+  <!-- Inner precision extraction wave prism -->
+  <path d="M20 26L26 39L32 23L38 39L44 26" stroke="url(#prismFill)" stroke-width="3.75" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Top & bottom precision diamond facets -->
+  <path d="M32 13L35.5 16.5L32 20L28.5 16.5L32 13Z" fill="#38BDF8" />
+  <path d="M32 44L35 47L32 50L29 47L32 44Z" fill="#0EA5E9" fill-opacity="0.8" />
+</svg>

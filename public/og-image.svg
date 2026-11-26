@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="ogBg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D16" />
+      <stop offset="50%" stop-color="#0B1120" />
+      <stop offset="100%" stop-color="#09090B" />
+    </linearGradient>
+    <radialGradient id="ogGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(920 180) rotate(135) scale(520 420)">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#090D16" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accentBar" x1="120" y1="0" x2="480" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <linearGradient id="logoStroke" x1="130" y1="140" x2="250" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <linearGradient id="logoWave" x1="150" y1="175" x2="230" y2="225" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="630" fill="url(#ogBg)" />
+  <rect width="1200" height="630" fill="url(#ogGlow)" />
+
+  <!-- Architectural subtle grid lines -->
+  <g stroke="#1E293B" stroke-opacity="0.4" stroke-width="1">
+    <line x1="120" y1="0" x2="120" y2="630" />
+    <line x1="1080" y1="0" x2="1080" y2="630" />
+    <line x1="0" y1="90" x2="1200" y2="90" />
+    <line x1="0" y1="540" x2="1200" y2="540" />
+  </g>
+
+  <!-- Decorative background geometric diamond -->
+  <path d="M920 135L1105 320L920 505L735 320L920 135Z" stroke="#0EA5E9" stroke-opacity="0.16" stroke-width="2" />
+  <path d="M920 195L1045 320L920 445L795 320L920 195Z" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5" />
+
+  <!-- Brand Emblem -->
+  <g>
+    <rect x="120" y="130" width="120" height="120" rx="28" fill="#0F172A" stroke="#1E293B" stroke-width="2.5" />
+    <path d="M180 146L224 190L180 234L136 190L180 146Z" stroke="url(#logoStroke)" stroke-width="4" stroke-linejoin="round" />
+    <path d="M158 180L169 203L180 175L191 203L202 180" stroke="url(#logoWave)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M180 155L186 161L180 167L174 161L180 155Z" fill="#38BDF8" />
+  </g>
+
+  <!-- Wordmark & Tagline -->
+  <text x="120" y="325" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="800" letter-spacing="-2">
+    Waves<tspan fill="#38BDF8">Extract</tspan>
+  </text>
+
+  <rect x="120" y="352" width="110" height="4" rx="2" fill="url(#accentBar)" />
+
+  <text x="120" y="405" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="500">
+    Waves Blockchain Active Wallet Intelligence &amp; CSV Export
+  </text>
+
+  <!-- Feature summary line -->
+  <text x="120" y="485" fill="#64748B" font-family="monospace" font-size="20" font-weight="600">
+    100,000+ Active Wallets  ·  Real-Time Block Scanning  ·  Verified CSV
+  </text>
+</svg>
